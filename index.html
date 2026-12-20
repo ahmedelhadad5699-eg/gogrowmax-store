@@ -510,11 +510,10 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     document.getElementById("totals2").innerHTML = html;
 
     var bar = document.getElementById("bar");
-    var count = ids.reduce(function(s,id){return s+cart[id];},0);
+    var count = ids.reduce(function(s,id){return s+cart[id];},0) + (irr?1:0);
     if(count>0){
       bar.classList.add("on");
-      document.getElementById("barCount").textContent = count + (count===1?" عنصر":" عناصر");
-      document.getElementById("barTotal").textContent = money(total);
+      document.getElementById("barCount").textContent = count + (count===1?" عنصر":" عناصر");      document.getElementById("barTotal").textContent = money(total);
     } else { bar.classList.remove("on"); }
     window.__order = {ids:ids, sub:sub, irr:irr, total:total};
   }
