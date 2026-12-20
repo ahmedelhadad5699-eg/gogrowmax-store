@@ -99,6 +99,16 @@ section{padding:40px 0}
 .add.added{background:#0f2f1c}
 .qchips{margin-top:10px}
 .qchip{font-weight:800;color:var(--green);padding:9px 13px}
+.plist{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.prow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .nm{flex:1;font-size:14.5px;font-weight:800}
+.prow .nm small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:2px}
+.prow .pr{font-size:15px;font-weight:800;color:var(--green);white-space:nowrap}
+.prow .go{width:34px;height:34px;border-radius:50%;background:var(--cream2);color:var(--green);font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.prow .go.on{background:var(--green);color:#fff}
+.prow.hd{background:#fbf8f1;padding:10px 14px}
+.prow.hd .nm{font-size:12.5px;color:var(--muted);font-weight:700}
 .sysnote{font-size:13.5px;color:#6b6b6b;margin-top:14px;text-align:center;line-height:1.7}
 .card.sel{border-color:#1e4d2b;box-shadow:0 0 0 2px rgba(30,77,43,.18),var(--shadow)}
 .add:active{transform:scale(.985)}
@@ -240,6 +250,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       <p>كل باكدج بييجي بالأصص والفيتل وأكواع ومواسير الصرف. الأسعار زي ما هي من الشركة — مفيش خصومات ومفيش تغيير في السعر.</p>
     </div>
     <div class="grid" id="pkgGrid"></div>
+    <div class="plist" id="priceList"></div>
   </div>
 </section>
 
@@ -447,6 +458,20 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       '</div></article>';
   }
 
+  function priceRow(p){
+    var subShort = p.sys ? "سيستم ري — اختياري" : p.contents;
+    return '<div class="prow"><span class="nm">'+esc(p.name)+'<small>'+esc(subShort)+'</small></span>'+
+      '<span class="pr">'+money(p.price)+'</span>'+
+      (p.sys
+        ? '<button class="go" type="button" data-sys="'+p.sys+'" aria-label="اختار '+esc(p.name)+'">+</button>'
+        : '<button class="go" type="button" data-add="'+p.id+'" aria-label="أضف '+esc(p.name)+'">+</button>')+
+      '</div>';
+  }
+  document.getElementById("priceList").innerHTML =
+    '<div class="prow hd"><span class="nm">الأسعار في نظرة</span><span class="pr" style="color:#5c6b60;font-weight:700;font-size:12.5px">الشحن 130 ج</span></div>'+
+    PACKS.map(priceRow).join("") + SYSTEMS.map(priceRow).join("") +
+    '<div class="prow"><span class="nm">الشحن لكل المحافظات<small>بيتحصل من العميل مع الطلب</small></span><span class="pr">130 ج</span><span class="go" style="background:transparent"></span></div>';
+
   document.getElementById("pkgGrid").innerHTML = PACKS.map(cardHTML).join("");
   document.getElementById("sysGrid").innerHTML = SYSTEMS.map(cardHTML).join("");
 
@@ -555,6 +580,8 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       c.classList.toggle("sel", on);
       var b = c.querySelector("[data-sys]");
       if(b){ b.textContent = on ? "✓ متختار" : "اختار النظام ده"; b.classList.toggle("added", on); }
+      var pb = document.querySelector('#priceList [data-sys="'+p.sys+'"]');
+      if(pb){ pb.classList.toggle("on", on); pb.textContent = on ? "✓" : "+"; }
     }
   }
 
