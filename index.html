@@ -459,7 +459,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   }
 
   function priceRow(p){
-    var subShort = p.sys ? "سيستم ري — اختياري" : p.contents.split(" + ").slice(1).join(" · ");
+    var subShort = p.sys ? "سيستم ري — اختياري" : p.contents.split(" + ").slice(1).map(function(x){return x.replace(" صرف","");}).join(" · ");
     return '<div class="prow"><span class="nm">'+esc(p.name)+'<small>'+esc(subShort)+'</small></span>'+
       '<span class="pr">'+money(p.price)+'</span>'+
       (p.sys
