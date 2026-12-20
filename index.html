@@ -88,6 +88,8 @@ section{padding:40px 0}
 .card .add{margin-top:auto}
 .add{width:100%;background:var(--green);color:#fff;border-radius:12px;padding:11px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:7px}
 .add.added{background:#0f2f1c}
+.sysnote{font-size:13.5px;color:#6b6b6b;margin-top:14px;text-align:center;line-height:1.7}
+.card.sel{border-color:#1e4d2b;box-shadow:0 0 0 2px rgba(30,77,43,.18),var(--shadow)}
 .add:active{transform:scale(.985)}
 
 /* ---------- trust strip ---------- */
@@ -241,6 +243,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       <p>اختياري. تقدر كمان تسقي بإيدك من فوق كل عمود لحد ما المية تظهر عند الصرف.</p>
     </div>
     <div class="grid" id="sysGrid"></div>
+    <p class="sysnote" id="sysNote">النظام اللي تختاره هنا بيتحدد أوتوماتيك في خانة «نظام الري» في الطلب تحت.</p>
   </div>
 </section>
 
@@ -408,9 +411,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   ];
 
   var SYSTEMS = [
-    {id:"s-basic", name:"سيستم الري الأساسي", price:800, img:"img/irr-basic2.jpg", alt:"", wide:true, tag:"",
+    {id:"s-basic", sys:"basic", name:"سيستم الري الأساسي", price:800, img:"img/irr-basic2.jpg", alt:"", wide:true, tag:"",
      contents:"موتور 120 وات يرفع لـ 3 متر + خرطوم + نقاطات + وصلات — بدون تايمر"},
-    {id:"s-auto", name:"سيستم الري الأوتوماتيك", price:1050, img:"img/irr-auto.jpg", alt:"", wide:true, tag:"",
+    {id:"s-auto", sys:"auto", name:"سيستم الري الأوتوماتيك", price:1050, img:"img/irr-auto.jpg", alt:"", wide:true, tag:"",
      contents:"نفس السيستم + تايمر 24 ساعة"}
   ];
 
@@ -430,7 +433,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       '<div class="card-body">'+
         '<div class="card-top"><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+'</div></div>'+
         '<div class="contents">'+esc(p.contents)+'</div>'+
-        '<button class="add" type="button" data-add="'+p.id+'">أضف للطلب</button>'+
+        (p.sys
+          ? '<button class="add" type="button" data-sys="'+p.sys+'">اختار النظام ده</button>'
+          : '<button class="add" type="button" data-add="'+p.id+'">أضف للطلب</button>')+
       '</div></article>';
   }
 
@@ -443,6 +448,12 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 
   // add / swap handlers (delegated)
   document.addEventListener("click", function(e){
+    var sys = e.target.closest("[data-sys]");
+    if(sys){
+      document.getElementById("f-irr").value = sys.getAttribute("data-sys");
+      render();
+      return;
+    }
     var add = e.target.closest("[data-add]");
     if(add){ addToCart(add.getAttribute("data-add"), add); return; }
     var sw = e.target.closest("[data-swap]");
@@ -463,6 +474,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   });
 
   function addToCart(id, btn){
+    if(!PACKS.some(function(x){return x.id===id;})) return;
     cart[id] = (cart[id]||0) + 1;
     render();
     if(btn){ var t=btn.textContent; btn.textContent="✓ اتضاف للطلب"; btn.classList.add("added");
@@ -516,6 +528,21 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       document.getElementById("barCount").textContent = count + (count===1?" عنصر":" عناصر");      document.getElementById("barTotal").textContent = money(total);
     } else { bar.classList.remove("on"); }
     window.__order = {ids:ids, sub:sub, irr:irr, total:total};
+    markSys();
+  }
+
+  function markSys(){
+    var v = document.getElementById("f-irr").value;
+    var cards = document.querySelectorAll("#sysGrid .card");
+    for(var i=0;i<cards.length;i++){
+      var c = cards[i], id = c.getAttribute("data-id");
+      var p = SYSTEMS.filter(function(x){return x.id===id;})[0];
+      if(!p || !p.sys) continue;
+      var on = (p.sys === v);
+      c.classList.toggle("sel", on);
+      var b = c.querySelector("[data-sys]");
+      if(b){ b.textContent = on ? "✓ متختار" : "اختار النظام ده"; b.classList.toggle("added", on); }
+    }
   }
 
   document.getElementById("f-irr").addEventListener("change", render);
