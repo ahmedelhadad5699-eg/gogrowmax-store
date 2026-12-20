@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1e4d2b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e4d2b'/%3E%3Cpath d='M16 25c0-7 3-11 8-12-1 7-4 11-8 12z' fill='%23bfe3a8'/%3E%3Cpath d='M16 25c0-6-3-9-7-10 1 6 3 9 7 10z' fill='%2392c97a'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
 <style>
 :root{
   --green:#1e4d2b; --green2:#2c6b3f; --green3:#3f8a54;
@@ -53,7 +54,7 @@ p{margin:0}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:#0e1f15;color:#fff;overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.92}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.95}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,13,.25) 0%,rgba(8,20,13,.55) 45%,rgba(8,20,13,.92) 100%)}
 .hero-in{position:relative;padding:44px 16px 30px;max-width:1080px;margin:0 auto;min-height:min(86vh,660px);display:flex;flex-direction:column;justify-content:flex-end}
 .kicker{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;width:max-content;margin-bottom:14px}
@@ -73,6 +74,7 @@ section{padding:40px 0}
 .card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1px solid #eee8d9}
 .card-media{position:relative;background:var(--cream2);aspect-ratio:3/4;overflow:hidden}
 .card-media img{width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.card-media.wide{aspect-ratio:4/3}
 .card-media.contain img{object-fit:contain;background:#fff}
 .tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--green);color:#fff;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.2px}
 .tag.gold{background:var(--gold)}
@@ -87,6 +89,14 @@ section{padding:40px 0}
 .add{width:100%;background:var(--green);color:#fff;border-radius:12px;padding:11px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:7px}
 .add.added{background:#0f2f1c}
 .add:active{transform:scale(.985)}
+
+/* ---------- trust strip ---------- */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust-in{display:grid;gap:11px;padding:15px 16px}
+.t{display:flex;flex-direction:column;gap:1px;padding-inline-start:14px;position:relative}
+.t::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--green3)}
+.t b{font-size:13.5px;font-weight:800}
+.t span{font-size:11.5px;color:var(--muted)}
 
 /* ---------- how it works ---------- */
 .how{background:var(--white);border-radius:var(--r);border:1px solid #eee8d9;box-shadow:var(--shadow);overflow:hidden}
@@ -151,6 +161,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 .bar .btn{padding:12px 18px;font-size:14.5px}
 
 @media(min-width:620px){
+  .trust-in{grid-template-columns:repeat(3,1fr)}
   .grid{grid-template-columns:1fr 1fr}
   .hero h1{font-size:42px}
   .hero p.lead{font-size:17px}
@@ -202,6 +213,14 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       <span class="hb">مقاسات من 9 لـ 36 أصيص</span>
       <span class="hb">أسعار الشركة الرسمية</span>
     </div>
+  </div>
+</section>
+
+<section class="trust" style="padding:0">
+  <div class="wrap trust-in">
+    <div class="t"><b>أسعار الشركة الرسمية</b><span>بدون خصومات ولا تغيير في السعر</span></div>
+    <div class="t"><b>توصيل 130 ج لكل المحافظات</b><span>بيتحصل من العميل</span></div>
+    <div class="t"><b>الطلب بيتأكد من الشركة</b><span>على واتساب قبل التنفيذ</span></div>
   </div>
 </section>
 
@@ -384,14 +403,14 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
      contents:"16 أصيص + 32 فتيل + 4 أكواع صرف + 4 مواسير صرف"},
     {id:"p18", name:"باكدج 18 أصيص", price:990, img:"img/pkg18.jpg", alt:"img/pkg18b.jpg", tag:"", contain:false,
      contents:"18 أصيص + 36 فتيل + 3 أكواع صرف + 3 مواسير صرف"},
-    {id:"m2",  name:"المتر المربع — 36 أصيص", price:1700, img:"img/m2.jpg", alt:"img/m2b.jpg", tag:"أفضل قيمة", gold:true, contain:true,
+    {id:"m2",  name:"المتر المربع — 36 أصيص", price:1700, img:"img/m2b.jpg", alt:"img/m2.jpg", tag:"أفضل قيمة", gold:true, contain:false,
      contents:"36 أصيص (6 أعمدة × 6) + 72 فتيل + 6 أكواع صرف + 6 مواسير صرف"}
   ];
 
   var SYSTEMS = [
-    {id:"s-basic", name:"سيستم الري الأساسي", price:800, img:"img/irr-basic.jpg", alt:"img/m2b.jpg", contain:true, tag:"",
+    {id:"s-basic", name:"سيستم الري الأساسي", price:800, img:"img/irr-basic.jpg", alt:"", wide:true, tag:"",
      contents:"موتور 120 وات يرفع لـ 3 متر + خرطوم + نقاطات + وصلات — بدون تايمر"},
-    {id:"s-auto", name:"سيستم الري الأوتوماتيك", price:1050, img:"img/irr-auto.jpg", alt:"img/m2b.jpg", contain:true, tag:"",
+    {id:"s-auto", name:"سيستم الري الأوتوماتيك", price:1050, img:"img/irr-auto.jpg", alt:"", wide:true, tag:"",
      contents:"نفس السيستم + تايمر 24 ساعة"}
   ];
 
@@ -403,10 +422,10 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 
   function cardHTML(p){
     return '<article class="card" data-id="'+p.id+'">'+
-      '<div class="card-media'+(p.contain?" contain":"")+'">'+
-        '<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" width="600" height="800" data-main="'+p.img+'" data-alt="'+p.alt+'">'+
+      '<div class="card-media'+(p.wide?" wide":"")+(p.contain?" contain":"")+'">'+
+        '<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" width="600" height="800" data-main="'+p.img+'" data-alt="'+(p.alt||p.img)+'">'+
         (p.tag?'<span class="tag'+(p.gold?" gold":"")+'">'+p.tag+'</span>':'')+
-        '<button class="swap" type="button" data-swap>صورة تانية</button>'+
+        (p.alt?'<button class="swap" type="button" data-swap>صورة تانية</button>':'')+
       '</div>'+
       '<div class="card-body">'+
         '<div class="card-top"><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+'</div></div>'+
@@ -481,10 +500,12 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     var sub = ids.reduce(function(s,id){ var p=ALL.filter(function(x){return x.id===id;})[0]; return s + p.price*cart[id]; }, 0);
     var irr = irrigationPrice();
     var total = sub + irr + SHIP;
-    var html = '<div class="tr"><span>إجمالي المنتجات</span><span>'+money(sub)+'</span></div>'+
-      (irr?'<div class="tr"><span>'+esc(irrigationName())+'</span><span>'+money(irr)+'</span></div>':'')+
-      '<div class="tr"><span>الشحن لكل المحافظات</span><span>'+money(SHIP)+'</span></div>'+
-      '<div class="tr total"><span>الإجمالي شامل الشحن</span><span>'+money(total)+'</span></div>';
+    var html = (sub + irr === 0)
+      ? '<div class="tr muted" style="font-size:13px"><span>الشحن لكل المحافظات</span><span>'+money(SHIP)+'</span></div>'
+      : '<div class="tr"><span>إجمالي المنتجات</span><span>'+money(sub)+'</span></div>'+
+        (irr?'<div class="tr"><span>'+esc(irrigationName())+'</span><span>'+money(irr)+'</span></div>':'')+
+        '<div class="tr"><span>الشحن لكل المحافظات</span><span>'+money(SHIP)+'</span></div>'+
+        '<div class="tr total"><span>الإجمالي شامل الشحن</span><span>'+money(total)+'</span></div>';
     document.getElementById("totals").innerHTML = html;
     document.getElementById("totals2").innerHTML = html;
 
