@@ -658,8 +658,6 @@ section{padding:46px 0}
   "use strict";
   var SHIP = 130;
   var PHONE = "201033430044";
-  // اسم المسوق المسجّل عند الشركة — يتحدد هنا مرة واحدة، وهو اللي بيوصل العمولة
-  var MARKETER = "أحمد الحداد — 01070193220";
 
   var PACKS = [
     {id:"p9",  name:"باكدج 9 أصيص", price:550, cols:3, rows:3, img:"img/pkg9.jpg", alt:"img/pkg9b.jpg", tag:"للبداية", contain:false,
@@ -988,7 +986,6 @@ section{padding:46px 0}
     L.push("📦 أوردر جديد");
     L.push("رقم الطلب: " + orderCode());
     L.push("");
-    L.push("اسم المسوق: " + (MARKETER || "—"));
     L.push("اسم العميل: " + f("f-name"));
     L.push("رقم العميل: " + normPhone(f("f-phone")));
     L.push("العنوان بالتفصيل: " + [f("f-gov"), f("f-area"), f("f-street"), f("f-land")].filter(Boolean).join(" / "));
