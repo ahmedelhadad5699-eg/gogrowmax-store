@@ -250,6 +250,84 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   .order{padding:26px}
   .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 }
+
+/* ================= v2 visual pass: brand, not catalogue ================= */
+:root{
+  --ink2:#0d1a12;
+  --line2:#ebe5d6;
+  --shadow2:0 10px 34px rgba(19,32,24,.10);
+  --shadow3:0 2px 10px rgba(19,32,24,.06);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+body{font-size:15.5px;line-height:1.75;letter-spacing:.1px;background:var(--cream)}
+h1,h2,h3{letter-spacing:-.4px;line-height:1.22}
+h2{font-size:clamp(23px,6.2vw,30px);letter-spacing:-.6px}
+p{letter-spacing:.1px}
+
+/* section rhythm + accent rule above each title */
+section{padding:46px 0}
+.sec-head{position:relative;padding-top:16px;margin-bottom:20px}
+.sec-head::before{content:"";position:absolute;top:0;inset-inline-start:0;width:34px;height:2px;border-radius:2px;background:var(--green3);opacity:.9}
+.sec-head p{margin-top:8px;font-size:14px;line-height:1.8;max-width:36em}
+
+/* header */
+.nav{transition:box-shadow .25s var(--ease),background .25s var(--ease)}
+.nav.scrolled{box-shadow:0 4px 20px rgba(19,32,24,.09);background:rgba(246,242,233,.97)}
+.logo-mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.logo-txt b{letter-spacing:.6px}
+
+/* buttons: taller, calmer, real pressed state */
+.btn{min-height:48px;padding:13px 22px;font-weight:800;letter-spacing:.2px;transition:transform .14s var(--ease),box-shadow .14s var(--ease),background .14s var(--ease)}
+.btn-green{background:linear-gradient(180deg,var(--green2),var(--green));box-shadow:0 6px 18px rgba(30,77,43,.24),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-green:active{transform:scale(.985);box-shadow:0 2px 8px rgba(30,77,43,.2)}
+.btn-ghost{background:rgba(255,255,255,.96);border-color:#ded9c9}
+.btn-ghost:active{transform:scale(.985)}
+:focus-visible{outline:2px solid var(--green3);outline-offset:3px;border-radius:6px}
+
+/* hero */
+.hero-in{padding:40px 18px 26px}
+.hero h1{font-size:clamp(29px,8.3vw,42px);letter-spacing:-1px;line-height:1.16;max-width:14em}
+.hero p.lead{margin-top:14px;font-size:15px;line-height:1.85;color:#dfe8dc;max-width:30em}
+.hero-cta{margin-top:22px;gap:10px}
+.hero-cta .btn{flex:1 1 auto}
+.hero-price{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;letter-spacing:.2px;color:#cfdccd}
+.kicker{font-size:11.5px;letter-spacing:.6px;padding:6px 12px;background:rgba(255,255,255,.12);backdrop-filter:blur(4px)}
+
+/* cards: quieter frame, stronger type */
+.card{border-radius:20px;border:1px solid var(--line2);box-shadow:var(--shadow3);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.card:active{transform:scale(.995)}
+.card-media{aspect-ratio:4/5}
+.card-body{padding:15px 15px 16px;gap:10px;border-top:1px solid #f3eee1}
+.card-top h3{font-size:18px;letter-spacing:-.3px}
+.price{font-size:19px;letter-spacing:-.4px}
+.price small{font-size:11px;letter-spacing:0}
+.contents{font-size:12.5px;line-height:1.8;color:#6d7a70}
+.add{border-radius:14px;padding:12px;font-size:14.5px;letter-spacing:.2px;transition:transform .14s var(--ease),background .14s var(--ease)}
+.add:active{transform:scale(.985)}
+.swap{border-color:#e8e2d3;box-shadow:var(--shadow3);backdrop-filter:blur(6px)}
+
+/* price list */
+.plist{border-radius:18px;border-color:var(--line2)}
+.prow{padding:14px 15px}
+.prow .nm{font-size:14.5px}
+.prow .pr{font-size:15.5px;letter-spacing:-.2px}
+.prow .go{width:34px;height:34px;border-radius:11px;background:#f1f5ee;color:var(--green);font-weight:900;display:grid;place-items:center;border:1px solid #e2ead9}
+.prow .go.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* sticky bar */
+.bar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);box-shadow:0 -8px 26px rgba(19,32,24,.10);transform:translateY(110%);transition:transform .28s var(--ease)}
+.bar.on{transform:none}
+.bar .b-sum{font-size:11.5px;letter-spacing:.1px}
+.bar .b-sum b{font-size:18px;letter-spacing:-.3px}
+
+/* reveal on scroll, cheap: opacity + transform only */
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease);will-change:opacity,transform}
+  .reveal.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important;transform:none !important}
+}
 </style>
 </head>
 <body>
@@ -939,6 +1017,23 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   })();
 
   render();
+
+  // header shadow once the page moves
+  var navEl = document.querySelector(".nav");
+  window.addEventListener("scroll", function(){
+    navEl.classList.toggle("scrolled", window.scrollY > 8);
+  }, {passive:true});
+
+  // reveal blocks as they come into view (opacity + transform only)
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){ entries[i].target.classList.add("in"); io.unobserve(entries[i].target); }
+      }
+    }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    var nodes = document.querySelectorAll(".sec-head, .card, .gal figure, .plist, .works, .order");
+    for(var k=0;k<nodes.length;k++){ nodes[k].classList.add("reveal"); io.observe(nodes[k]); }
+  }
 })();
 </script>
 </body>
