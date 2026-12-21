@@ -395,6 +395,17 @@ section{padding:46px 0}
 .ins-row figcaption{position:absolute;inset-inline:0;bottom:0;padding:16px 8px 7px;font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,11,.78))}
 
 #contact{padding-bottom:104px}
+/* v4 — press + pointer polish */
+.btn:active,.hx-cta .btn:active{transform:translateY(1px)}
+.prow .go:active{transform:scale(.92)}
+.bar .btn:active{transform:translateY(1px)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(19,32,24,.13)}
+  .btn:hover{box-shadow:0 10px 22px rgba(19,32,24,.16)}
+  .qchip:hover,.prow:hover{background:#fbfdf9}
+  .gal figure:hover img{transform:scale(1.03)}
+}
+.gal img{transition:transform .5s var(--ease)}
 </style>
 </head>
 <body>
@@ -684,6 +695,14 @@ section{padding:46px 0}
 
   var ALL = PACKS.concat(SYSTEMS);
   var cart = {};
+  try{
+    var saved = JSON.parse(localStorage.getItem("ggm_cart") || "{}");
+    Object.keys(saved).forEach(function(k){
+      var q = parseInt(saved[k],10);
+      if(q > 0 && q < 99 && ALL.some(function(p){ return p.id === k; })) cart[k] = q;
+    });
+  }catch(e){}
+  function saveCart(){ try{ localStorage.setItem("ggm_cart", JSON.stringify(cart)); }catch(e){} }
 
   function money(n){ return n.toLocaleString("en-US") + " ج"; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
@@ -788,6 +807,7 @@ section{padding:46px 0}
   }
 
   function render(){
+    saveCart();
     var box = document.getElementById("cart");
     var ids = Object.keys(cart);
     if(!ids.length){
