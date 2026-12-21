@@ -157,6 +157,13 @@ section{padding:40px 0}
 .gal img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
 .gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:18px 10px 8px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600}
 
+/* ---------- order code ---------- */
+.codebox{display:none;margin:12px 0 0;padding:12px 14px;border:1px dashed #cfe0c6;background:#f3f8ef;border-radius:14px;text-align:center}
+.codebox.on{display:block}
+.codebox .cb-l{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.codebox b{display:block;font-size:23px;letter-spacing:.06em;color:var(--green);margin:2px 0 4px;direction:ltr;font-variant-numeric:tabular-nums}
+.codebox .cb-n{display:block;font-size:11.5px;color:#6b7a6e;line-height:1.6}
+
 /* ---------- form errors + toast ---------- */
 .ferr{display:none;margin:0 0 2px;background:#fdeceb;border:1px solid #f0c3c0;color:#9c2b25;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.7;font-weight:600}
 .ferr.on{display:block}
@@ -426,6 +433,11 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
             إرسال الطلب على واتساب
           </button>
           <button class="copy" type="button" id="copyBtn">أو انسخ الطلب وابعته بنفسك</button>
+          <div class="codebox" id="codeBox" hidden>
+            <span class="cb-l">رقم الطلب</span>
+            <b id="codeVal">—</b>
+            <span class="cb-n">الرقم ده مكتوب جوه رسالة الواتساب. احتفظ بيه للمتابعة مع الشركة.</span>
+          </div>
           <div class="note">الطلب بيتأكد بعد ما الشركة ترد عليك على واتساب — مش بمجرد ما تبعت الرسالة.</div>
         </form>
       </div>
@@ -742,6 +754,33 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 
   document.getElementById("f-irr").addEventListener("change", render);
 
+  // ---- order reference ----
+  // GGM-482913: six digits, sayable over the phone, 1,000,000 combinations.
+  var ORDER_CODE = "";
+  function newOrderCode(){
+    var a = new Uint8Array(6);
+    if(window.crypto && crypto.getRandomValues){ crypto.getRandomValues(a); }
+    else { for(var i=0;i<6;i++){ a[i] = Math.floor(Math.random()*256); } }
+    var s = "";
+    for(var j=0;j<6;j++){ s += String(a[j] % 10); }
+    return "GGM-" + s;
+  }
+  function orderCode(){ if(!ORDER_CODE){ ORDER_CODE = newOrderCode(); } return ORDER_CODE; }
+
+  // Optional order log. Empty = off, and the order never depends on it:
+  // WhatsApp is the delivery channel, this would only be a copy for the record.
+  var LOG_URL = "";
+  function logOrder(code, msg){
+    if(!LOG_URL) return;
+    try{
+      fetch(LOG_URL, {
+        method:"POST", mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({code:code, at:new Date().toISOString(), text:msg})
+      }).catch(function(){});
+    }catch(e){}
+  }
+
   function buildMessage(){
     var o = window.__order || {ids:[],sub:0,irr:0,total:SHIP};
     var f = function(id){ return document.getElementById(id).value.trim(); };
@@ -750,6 +789,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     var date = pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" - "+pad(d.getHours())+":"+pad(d.getMinutes());
     var lines = [];
     lines.push("طلب جديد من موقع Go Grow Max");
+    lines.push("رقم الطلب: " + orderCode());
     lines.push("التاريخ: " + date);
     lines.push("");
     lines.push("الاسم: " + f("f-name"));
@@ -829,6 +869,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     clearErr();
     var msg = buildMessage();
     window.__msg = msg;
+    document.getElementById("codeVal").textContent = orderCode();
+    document.getElementById("codeBox").classList.add("on");
+    logOrder(orderCode(), msg);
     var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
     window.open(url, "_blank");
   });
@@ -838,6 +881,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     if(err){ showErr(err); return; }
     clearErr();
     var msg = buildMessage();
+    document.getElementById("codeVal").textContent = orderCode();
+    document.getElementById("codeBox").classList.add("on");
+    logOrder(orderCode(), msg);
     var said = false;
     function say(t){ if(said) return; said = true; toast(t); }
     function copied(){ say("تم نسخ الطلب — ابعته على واتساب الشركة"); }
@@ -855,6 +901,20 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       setTimeout(function(){ if(!said){ fallbackCopy(); } }, 1200);
     } else { fallbackCopy(); }
   });
+
+  // landing pages link in as index.html?p=p12&irr=auto — preload that choice
+  (function(){
+    var q = {};
+    (location.search || "").replace(/^\?/, "").split("&").forEach(function(kv){
+      if(!kv) return;
+      var i = kv.indexOf("=");
+      q[decodeURIComponent(i<0?kv:kv.slice(0,i))] = i<0 ? "" : decodeURIComponent(kv.slice(i+1));
+    });
+    var pid = q.p || "";
+    if(pid && ALL.some(function(x){ return x.id === pid && !x.sys; })){ cart[pid] = (cart[pid]||0) + 1; }
+    var irr = q.irr || "";
+    if(irr === "basic" || irr === "auto"){ document.getElementById("f-irr").value = irr; }
+  })();
 
   render();
 })();
