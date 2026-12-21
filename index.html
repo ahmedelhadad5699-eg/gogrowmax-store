@@ -642,7 +642,7 @@ section{padding:46px 0}
   document.getElementById("priceList").innerHTML =
     '<div class="prow hd"><span class="nm">الأسعار في نظرة</span><span class="pr" style="color:#5c6b60;font-weight:700;font-size:12.5px">الشحن 130 ج</span></div>'+
     PACKS.map(priceRow).join("") + SYSTEMS.map(priceRow).join("") +
-    '<div class="prow"><span class="nm">الشحن لكل المحافظات<small>بيتحصل من العميل مع الطلب</small></span><span class="pr">130 ج</span><span class="go" style="background:transparent"></span></div>';
+    '<div class="prow"><span class="nm">الشحن لكل المحافظات<small>بيتحصل من العميل مع الطلب</small></span><span class="pr">130 ج</span><span style="width:34px;flex:none"></span></div>';
 
   document.getElementById("pkgGrid").innerHTML = PACKS.map(cardHTML).join("");
   document.getElementById("sysGrid").innerHTML = SYSTEMS.map(cardHTML).join("");
