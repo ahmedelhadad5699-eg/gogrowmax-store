@@ -343,6 +343,14 @@ section{padding:46px 0}
   background:#f1f5ee;color:var(--green);display:grid;place-items:center;font-weight:900;font-size:17px}
 .qchip:active{background:#f6faf2;border-color:var(--green)}
 
+/* v2.2 — trust strip reads as a brand block, not a list */
+.trust-in{gap:0;padding:6px 16px 8px}
+.trust .t{padding:12px 0;padding-inline-start:31px;border-bottom:1px solid var(--line2)}
+.trust .t:last-child{border-bottom:0}
+.trust .t::before{top:2px;width:21px;height:21px;border-radius:50%;background:#eaf2e4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6b3a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.3 5.3L20 6.5'/%3E%3C/svg%3E") center/11px 11px no-repeat}
+.trust .t b{font-size:14px;letter-spacing:-.1px}
+.trust .t span{font-size:12.5px;margin-top:2px}
+
 </style>
 </head>
 <body>
