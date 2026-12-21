@@ -335,6 +335,14 @@ section{padding:46px 0}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1 !important;transform:none !important}
 }
+/* v2.1 — quick-add list in the empty cart */
+.qchips{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qchip{display:flex;align-items:center;width:100%;text-align:start;border-radius:14px;padding:12px 14px;
+  font-size:14px;font-weight:800;color:var(--ink);background:#fff;border:1px solid #e6e0d1}
+.qchip::after{content:"+";margin-inline-start:auto;width:26px;height:26px;border-radius:9px;flex:none;
+  background:#f1f5ee;color:var(--green);display:grid;place-items:center;font-weight:900;font-size:17px}
+.qchip:active{background:#f6faf2;border-color:var(--green)}
+
 </style>
 </head>
 <body>
