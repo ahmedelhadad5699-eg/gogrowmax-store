@@ -151,6 +151,12 @@ section{padding:40px 0}
 .gal img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
 .gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:18px 10px 8px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600}
 
+/* ---------- form errors + toast ---------- */
+.ferr{display:none;margin:0 0 2px;background:#fdeceb;border:1px solid #f0c3c0;color:#9c2b25;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.7;font-weight:600}
+.ferr.on{display:block}
+.toast{position:fixed;inset-inline:0;bottom:92px;margin:0 auto;width:max-content;max-width:88%;background:#132018;color:#fff;padding:11px 17px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:80;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:none}
+
 /* ---------- faq ---------- */
 .faq{display:grid;gap:8px}
 .faq details{background:#fff;border:1px solid #eee8d9;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
@@ -367,6 +373,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
         </div>
 
         <form id="orderForm" novalidate>
+          <div class="ferr" id="formErr" role="alert"></div>
           <div>
             <label for="f-name">الاسم</label>
             <input id="f-name" name="name" autocomplete="name" required placeholder="الاسم بالكامل">
@@ -717,24 +724,47 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     return d;
   }
 
+  var ferrEl = document.getElementById("formErr");
+  function showErr(msg){
+    ferrEl.textContent = msg;
+    ferrEl.classList.add("on");
+    ferrEl.scrollIntoView({block:"center", behavior:"smooth"});
+  }
+  function clearErr(){ ferrEl.classList.remove("on"); ferrEl.textContent = ""; }
+
+  var toastEl = document.createElement("div");
+  toastEl.className = "toast";
+  document.body.appendChild(toastEl);
+  var toastT = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove("on"); }, 2600);
+  }
+
   function validate(){
     var f = function(id){ return document.getElementById(id); };
     var need = ["f-name","f-phone","f-gov","f-area","f-street","f-land"];
     for(var i=0;i<need.length;i++){
       var el = f(need[i]);
-      if(!el.value.trim()){ el.focus(); el.style.borderColor="#d9534f"; return "من فضلك كمّل: " + el.previousElementSibling.textContent; }
+      if(!el.value.trim()){ el.focus({preventScroll:true}); el.style.borderColor="#d9534f"; return "من فضلك كمّل: " + el.previousElementSibling.textContent; }
       el.style.borderColor="";
     }
     var ph = normPhone(f("f-phone").value);
-    if(!/^01[0-9]{9}$/.test(ph)){ f("f-phone").focus(); f("f-phone").style.borderColor="#d9534f"; return "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01"; }
+    if(!/^01[0-9]{9}$/.test(ph)){ f("f-phone").focus({preventScroll:true}); f("f-phone").style.borderColor="#d9534f"; return "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01"; }
     if(!Object.keys(cart).length){ document.getElementById("products").scrollIntoView({behavior:"smooth"}); return "اختار باكدج الأول من فوق"; }
     return "";
   }
 
+  document.getElementById("orderForm").addEventListener("input", clearErr);
+  document.getElementById("orderForm").addEventListener("change", clearErr);
+
   document.getElementById("orderForm").addEventListener("submit", function(e){
     e.preventDefault();
     var err = validate();
-    if(err){ alert(err); return; }
+    if(err){ showErr(err); return; }
+    clearErr();
     var msg = buildMessage();
     window.__msg = msg;
     var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
@@ -743,13 +773,14 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 
   document.getElementById("copyBtn").addEventListener("click", function(){
     var err = validate();
-    if(err){ alert(err); return; }
+    if(err){ showErr(err); return; }
+    clearErr();
     var msg = buildMessage();
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(msg).then(function(){ alert("تم نسخ الطلب. ابعته على واتساب الشركة: 01033430044"); });
+      navigator.clipboard.writeText(msg).then(function(){ toast("تم نسخ الطلب — ابعته على واتساب الشركة"); });
     } else {
       var ta = document.createElement("textarea"); ta.value = msg; document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); alert("تم نسخ الطلب. ابعته على واتساب الشركة: 01033430044"); }catch(e){ alert("انسخ الرسالة من الرسالة اللي هتفتح"); }
+      try{ document.execCommand("copy"); toast("تم نسخ الطلب — ابعته على واتساب الشركة"); }catch(e){ toast("انسخ الرسالة من الرسالة اللي هتفتح"); }
       document.body.removeChild(ta);
     }
   });
