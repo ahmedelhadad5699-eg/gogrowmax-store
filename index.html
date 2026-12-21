@@ -614,6 +614,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       lbImg.alt = mi.alt || "";
       var nm = card ? card.querySelector("h3") : null;
       lbCap.textContent = nm ? nm.textContent : "";
+      lbImg.setAttribute("data-alt-view","0");
       document.getElementById("lbSwap").hidden = !lbData.alt;
       lb.classList.add("on");
       document.body.style.overflow = "hidden";
@@ -623,8 +624,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   document.getElementById("lbSwap").addEventListener("click", function(e){
     e.stopPropagation();
     if(!lbData.alt) return;
-    var isMain = (lbImg.getAttribute("src") === lbData.main || lbImg.src.indexOf(lbData.main) !== -1);
-    var next = isMain ? lbData.alt : lbData.main;
+    var showingAlt = (lbImg.getAttribute("data-alt-view") === "1");
+    var next = showingAlt ? lbData.main : lbData.alt;
+    lbImg.setAttribute("data-alt-view", showingAlt ? "0" : "1");
     lbImg.src = next.replace(/\.jpg$/, ".webp");
   });
 
