@@ -885,9 +885,10 @@ section{padding:46px 0}
       return p ? (p.name + " × " + cart[id]) : "";
     }).filter(Boolean).join(" / ");
     if(o.irr){ items += (items ? " / " : "") + irrigationName(); }
+    // the leading apostrophe makes Sheets keep the phone as text, so 010... keeps its zero
     return {
       code: code, at: new Date().toISOString(),
-      name: v("f-name"), phone: normPhone(v("f-phone")), gov: v("f-gov"),
+      name: v("f-name"), phone: "'" + normPhone(v("f-phone")), gov: v("f-gov"),
       area: v("f-area"), street: v("f-street"), land: v("f-land"),
       items: items, sub: o.sub + o.irr, ship: SHIP, total: o.total,
       notes: v("f-notes")
