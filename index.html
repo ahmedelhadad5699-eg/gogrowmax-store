@@ -64,6 +64,7 @@ p{margin:0}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:#0e1f15;color:#fff;overflow:hidden}
+.hero-pic{display:contents}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.95}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,13,.25) 0%,rgba(8,20,13,.55) 45%,rgba(8,20,13,.92) 100%)}
 .hero-in{position:relative;padding:44px 16px 30px;max-width:1080px;margin:0 auto;min-height:min(74vh,560px);display:flex;flex-direction:column;justify-content:flex-end}
@@ -216,8 +217,15 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 }
 @media(min-width:900px){
   .grid{grid-template-columns:repeat(3,1fr)}
-  .hero h1{font-size:52px}
-  .hero-in{min-height:600px;padding-bottom:56px}
+  .hero{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);color:var(--ink);align-items:stretch}
+  .hero-pic{display:block;position:relative;order:2;min-height:600px;overflow:hidden;background:#0e1f15}
+  .hero-shade{display:none}
+  .hero-in{order:1;justify-content:center;padding:56px 48px;min-height:600px;max-width:none}
+  .hero h1{font-size:44px;text-shadow:none;color:var(--ink)}
+  .hero p.lead{color:#3f4c42;text-shadow:none;font-size:16.5px;max-width:30em}
+  .hero-price{color:#3f4c42;text-shadow:none}
+  .hero-price b{color:var(--green)}
+  .hero .kicker{background:#fff;border-color:var(--line);color:var(--green)}
   h2{font-size:32px}
   .order{padding:26px}
   .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -241,7 +249,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 </header>
 
 <section class="hero" style="padding:0">
-  <picture style="display:contents"><source type="image/webp" srcset="img/hero3.webp"><img class="hero-img" src="img/hero3.jpg" alt="حيطة زراعة رأسية من جو جرو ماكس" width="600" height="800" fetchpriority="high"></picture>
+  <picture class="hero-pic"><source type="image/webp" srcset="img/hero3.webp"><img class="hero-img" src="img/hero3.jpg" alt="حيطة زراعة رأسية من جو جرو ماكس" width="600" height="800" fetchpriority="high"></picture>
   <div class="hero-shade"></div>
   <div class="hero-in">
     <span class="kicker">🌿 ري ذاتي بالفتيل</span>
