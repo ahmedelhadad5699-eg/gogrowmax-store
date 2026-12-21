@@ -118,6 +118,12 @@ section{padding:40px 0}
 .lb-x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#132018;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .lb-swap{position:absolute;bottom:14px;inset-inline-end:14px;background:rgba(255,255,255,.92);color:var(--green);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px}
 .lb-cap{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#e8efe7;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#132018;font-size:22px;font-weight:800;display:none;align-items:center;justify-content:center;z-index:2;line-height:1}
+.lb.nav .lb-nav{display:flex}
+#lbPrev{inset-inline-start:10px}
+#lbNext{inset-inline-end:10px}
+.lb-count{position:absolute;top:16px;inset-inline-start:0;inset-inline-end:0;text-align:center;color:#cfd8cd;font-size:12.5px;font-weight:700;display:none}
+.lb.nav .lb-count{display:block}
 .card-media img,.gal img{cursor:zoom-in}
 .sysnote{font-size:13.5px;color:#6b6b6b;margin-top:14px;text-align:center;line-height:1.7}
 .card.sel{border-color:#1e4d2b;box-shadow:0 0 0 2px rgba(30,77,43,.18),var(--shadow)}
@@ -460,6 +466,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="صورة المنتج">
   <button class="lb-x" type="button" id="lbX" aria-label="إغلاق">✕</button>
   <img id="lbImg" alt="">
+  <button class="lb-nav" type="button" id="lbPrev" aria-label="الصورة السابقة">‹</button>
+  <button class="lb-nav" type="button" id="lbNext" aria-label="الصورة التالية">›</button>
+  <div class="lb-count" id="lbCount"></div>
   <button class="lb-swap" type="button" id="lbSwap" hidden>صورة تانية</button>
   <div class="lb-cap" id="lbCap"></div>
 </div>
@@ -646,9 +655,38 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   }
 
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount"), lbSwap = document.getElementById("lbSwap");
   var lbData = {main:"", alt:""};
-  function closeLb(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+  var gal = [].slice.call(document.querySelectorAll(".gal img"));
+  var galIdx = -1;
+
+  // the <picture> source is the small webp; prefer it when the browser has not picked one yet
+  function bestSrc(img){
+    if(img.currentSrc) return img.currentSrc;
+    var pic = img.closest("picture");
+    var src = pic ? pic.querySelector('source[type="image/webp"]') : null;
+    if(src && src.getAttribute("srcset")) return src.getAttribute("srcset");
+    return img.getAttribute("data-main") || img.src;
+  }
+
+  function showGal(i){
+    if(!gal.length) return;
+    galIdx = (i + gal.length) % gal.length;
+    var img = gal[galIdx];
+    lbImg.src = bestSrc(img);
+    lbImg.alt = img.alt || "";
+    var fig = img.closest("figure");
+    var cap = fig ? fig.querySelector("figcaption") : null;
+    lbCap.textContent = cap ? cap.textContent : "";
+    lbImg.setAttribute("data-alt-view","0");
+    lbSwap.hidden = true;
+    lbCount.textContent = (galIdx+1) + " / " + gal.length;
+  }
+
+  function closeLb(){ lb.classList.remove("on","nav"); document.body.style.overflow = ""; galIdx = -1; }
   document.addEventListener("click", function(e){
+    if(e.target.closest("#lbPrev")){ showGal(galIdx-1); return; }
+    if(e.target.closest("#lbNext")){ showGal(galIdx+1); return; }
     if(e.target.closest("#lb")){ closeLb(); return; }
     var mi = e.target.closest(".card-media img, .gal img");
     if(mi){
@@ -656,19 +694,43 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       var main = mi.getAttribute("data-main") || mi.getAttribute("src");
       var alt = mi.getAttribute("data-alt") || "";
       lbData = {main:main, alt:(alt && alt !== main) ? alt : ""};
-      lbImg.src = mi.currentSrc || mi.src;
-      lbImg.alt = mi.alt || "";
-      var nm = card ? card.querySelector("h3") : null;
-      var fig = mi.closest("figure");
-      var capEl = fig ? fig.querySelector("figcaption") : null;
-      lbCap.textContent = nm ? nm.textContent : (capEl ? capEl.textContent : "");
-      lbImg.setAttribute("data-alt-view","0");
-      document.getElementById("lbSwap").hidden = !lbData.alt;
+      var isGal = gal.indexOf(mi) > -1;
+      if(isGal){
+        lb.classList.add("nav");
+        showGal(gal.indexOf(mi));
+      } else {
+        galIdx = -1;
+        lb.classList.remove("nav");
+        lbImg.src = bestSrc(mi);
+        lbImg.alt = mi.alt || "";
+        var nm = card ? card.querySelector("h3") : null;
+        var fig = mi.closest("figure");
+        var capEl = fig ? fig.querySelector("figcaption") : null;
+        lbCap.textContent = nm ? nm.textContent : (capEl ? capEl.textContent : "");
+        lbImg.setAttribute("data-alt-view","0");
+        lbSwap.hidden = !lbData.alt;
+      }
       lb.classList.add("on");
       document.body.style.overflow = "hidden";
     }
   });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLb(); });
+
+  // swipe between gallery photos on a phone
+  var tx = 0, ty = 0;
+  lb.addEventListener("touchstart", function(e){
+    if(galIdx < 0 || !e.touches.length) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if(galIdx < 0 || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){ showGal(galIdx + (dx > 0 ? -1 : 1)); }
+  }, {passive:true});
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeLb();
+    if(galIdx > -1 && e.key === "ArrowLeft") showGal(galIdx+1);
+    if(galIdx > -1 && e.key === "ArrowRight") showGal(galIdx-1);
+  });
   document.getElementById("lbSwap").addEventListener("click", function(e){
     e.stopPropagation();
     if(!lbData.alt) return;
