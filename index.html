@@ -115,7 +115,7 @@ section{padding:40px 0}
 .lb-x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#132018;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .lb-swap{position:absolute;bottom:14px;inset-inline-end:14px;background:rgba(255,255,255,.92);color:var(--green);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px}
 .lb-cap{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#e8efe7;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.card-media img{cursor:zoom-in}
+.card-media img,.gal img{cursor:zoom-in}
 .sysnote{font-size:13.5px;color:#6b6b6b;margin-top:14px;text-align:center;line-height:1.7}
 .card.sel{border-color:#1e4d2b;box-shadow:0 0 0 2px rgba(30,77,43,.18),var(--shadow)}
 .add:active{transform:scale(.985)}
@@ -604,7 +604,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
   function closeLb(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
   document.addEventListener("click", function(e){
     if(e.target.closest("#lb")){ closeLb(); return; }
-    var mi = e.target.closest(".card-media img");
+    var mi = e.target.closest(".card-media img, .gal img");
     if(mi){
       var card = mi.closest(".card");
       var main = mi.getAttribute("data-main") || mi.getAttribute("src");
@@ -613,7 +613,9 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
       lbImg.src = mi.currentSrc || mi.src;
       lbImg.alt = mi.alt || "";
       var nm = card ? card.querySelector("h3") : null;
-      lbCap.textContent = nm ? nm.textContent : "";
+      var fig = mi.closest("figure");
+      var capEl = fig ? fig.querySelector("figcaption") : null;
+      lbCap.textContent = nm ? nm.textContent : (capEl ? capEl.textContent : "");
       lbImg.setAttribute("data-alt-view","0");
       document.getElementById("lbSwap").hidden = !lbData.alt;
       lb.classList.add("on");
