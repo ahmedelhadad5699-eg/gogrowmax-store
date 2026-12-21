@@ -163,6 +163,7 @@ section{padding:40px 0}
 .codebox .cb-l{display:block;font-size:12px;color:var(--muted);font-weight:700}
 .codebox b{display:block;font-size:23px;letter-spacing:.06em;color:var(--green);margin:2px 0 4px;direction:ltr;font-variant-numeric:tabular-nums}
 .codebox .cb-n{display:block;font-size:11.5px;color:#6b7a6e;line-height:1.6}
+.codebox .wa-open{display:inline-block;margin-top:10px;background:var(--green);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;text-decoration:none}
 
 /* ---------- form errors + toast ---------- */
 .ferr{display:none;margin:0 0 2px;background:#fdeceb;border:1px solid #f0c3c0;color:#9c2b25;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.7;font-weight:600}
@@ -437,6 +438,7 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
             <span class="cb-l">رقم الطلب</span>
             <b id="codeVal">—</b>
             <span class="cb-n">الرقم ده مكتوب جوه رسالة الواتساب. احتفظ بيه للمتابعة مع الشركة.</span>
+            <a class="wa-open" id="waLink" hidden target="_blank" rel="noopener">افتح واتساب الشركة</a>
           </div>
           <div class="note">الطلب بيتأكد بعد ما الشركة ترد عليك على واتساب — مش بمجرد ما تبعت الرسالة.</div>
         </form>
@@ -873,7 +875,11 @@ footer{padding:26px 0 110px;font-size:12.5px;color:var(--muted);text-align:cente
     document.getElementById("codeBox").classList.add("on");
     logOrder(orderCode(), msg);
     var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
-    window.open(url, "_blank");
+    var waLink = document.getElementById("waLink");
+    waLink.href = url;
+    var win = window.open(url, "_blank");
+    // if the browser blocked the tab, leave a button instead of nothing happening
+    waLink.hidden = !!win;
   });
 
   document.getElementById("copyBtn").addEventListener("click", function(){
