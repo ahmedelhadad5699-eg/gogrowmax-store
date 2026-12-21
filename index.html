@@ -356,10 +356,12 @@ section{padding:46px 0}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto}
 .ba-f{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#e8e2d4;box-shadow:0 6px 18px rgba(19,32,24,.12)}
 .ba-empty{background:
-  repeating-linear-gradient(0deg,rgba(90,80,60,.08) 0 1px,transparent 1px 32px),
-  repeating-linear-gradient(90deg,rgba(90,80,60,.08) 0 1px,transparent 1px 32px),
-  linear-gradient(160deg,#efe9dc,#dcd4c2)}
-.ba-cap{position:absolute;inset-inline:0;bottom:12px;text-align:center;font-size:12.5px;font-weight:700;color:#8a8070}
+  repeating-linear-gradient(0deg,rgba(112,96,68,.16) 0 2px,transparent 2px 30px),
+  repeating-linear-gradient(90deg,rgba(112,96,68,.10) 0 2px,transparent 2px 46px),
+  linear-gradient(165deg,#e7dfcc,#cfc5ae)}
+.ba-empty::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 10%,rgba(255,255,255,.45),transparent 60%)}
+.ba-cap{position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;font-weight:800;color:#7d735f;letter-spacing:.2px}
+.ba-cap::after{content:"";display:block;width:34px;height:2px;border-radius:2px;background:#a89d86;margin:8px auto 0;opacity:.7}
 .ba-tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(19,32,24,.6);color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
 .ba-tag-on{background:var(--green)}
 .ba-after .hero-img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);animation:baIn .9s var(--ease) both}
@@ -378,7 +380,7 @@ section{padding:46px 0}
 /* coverage drawing on each package */
 .cov{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line2)}
 .cov-g{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:3px;flex:none}
-.cov-g i{width:7px;height:9px;border-radius:2px;background:#8fbf72;box-shadow:inset 0 -2px 0 rgba(0,0,0,.10)}
+.cov-g i{width:9px;height:11px;border-radius:2px;background:#8fbf72;box-shadow:inset 0 -2px 0 rgba(0,0,0,.10)}
 .cov-t{font-size:11.5px;color:var(--muted);line-height:1.45}
 .cov-t b{display:block;color:var(--ink);font-size:12px;font-weight:800}
 
@@ -392,6 +394,7 @@ section{padding:46px 0}
 .ins-row img{width:100%;height:100%;object-fit:cover;display:block}
 .ins-row figcaption{position:absolute;inset-inline:0;bottom:0;padding:16px 8px 7px;font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(8,16,11,.78))}
 
+#contact{padding-bottom:104px}
 </style>
 </head>
 <body>
