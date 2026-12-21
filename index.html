@@ -163,7 +163,6 @@ section{padding:40px 0}
 .codebox .cb-l{display:block;font-size:12px;color:var(--muted);font-weight:700}
 .codebox b{display:block;font-size:23px;letter-spacing:.06em;color:var(--green);margin:2px 0 4px;direction:ltr;font-variant-numeric:tabular-nums}
 .codebox .cb-n{display:block;font-size:11.5px;color:#6b7a6e;line-height:1.6}
-.codebox .wa-open{display:inline-block;margin-top:10px;background:var(--green);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;text-decoration:none}
 
 /* ---------- form errors + toast ---------- */
 .ferr{display:none;margin:0 0 2px;background:#fdeceb;border:1px solid #f0c3c0;color:#9c2b25;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.7;font-weight:600}
@@ -406,6 +405,25 @@ section{padding:46px 0}
   .gal figure:hover img{transform:scale(1.03)}
 }
 .gal img{transition:transform .5s var(--ease)}
+/* One real photo, one CTA on the first screen */
+.hero{display:block;min-height:0}
+.hero-pic{display:contents}
+.hero-shade{display:block}
+.hero-in{max-width:1080px;min-height:min(74vh,560px)}
+.hero-cta{display:flex;flex-direction:column;align-items:stretch}
+.hero-cta .btn{width:100%;flex:0 0 auto}
+.hero-facts{max-width:620px}
+@media(min-width:900px){
+  .hero{display:block;min-height:min(78vh,680px);background:#0e1f15;color:#fff}
+  .hero-pic{display:contents}
+  .hero-img{object-position:50% 45%}
+  .hero-shade{display:block}
+  .hero-in{order:initial;justify-content:flex-end;padding:56px 32px 32px;min-height:min(78vh,680px);max-width:1080px}
+  .hero h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero p.lead{color:#e8efe7;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .hero-cta{max-width:400px}
+  .hero-facts{max-width:620px}
+}
 </style>
 </head>
 <body>
@@ -424,25 +442,20 @@ section{padding:46px 0}
   </div>
 </header>
 
-<section class="hero2">
-  <div class="ba">
-    <figure class="ba-f">
-      <div class="ba-empty"><span class="ba-tag">قبل</span><span class="ba-cap">حيطة فاضية</span></div>
-    </figure>
-    <figure class="ba-f ba-after">
-      <picture style="display:contents"><source type="image/webp" srcset="img/hero3.webp"><img class="hero-img" src="img/hero3.jpg" alt="نفس الحيطة بعد تركيب أصص جو جرو ماكس" width="600" height="800" fetchpriority="high"></picture>
-      <span class="ba-tag ba-tag-on">بعد</span>
-    </figure>
-  </div>
-  <div class="hx-in">
-    <span class="hx-kick">🌿 ري ذاتي بالفتيل</span>
+<section class="hero">
+  <picture class="hero-pic">
+    <source type="image/webp" srcset="img/hero3.webp">
+    <img class="hero-img" src="img/hero3.jpg" alt="أصص جو جرو ماكس على الحيطة" width="600" height="800" fetchpriority="high">
+  </picture>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <span class="kicker">🌿 ري ذاتي بالفتيل</span>
     <h1>من حيطة فاضية… لحيطة خضرا بتسقي نفسها</h1>
-    <p class="hx-lead">أصص بتتعلّق على أي حيطة وبتشتغل بنظام ري ذاتي — من باكدج 9 أصيص لحد متر مربع كامل بـ 36 أصيص.</p>
-    <div class="hx-cta">
+    <p class="lead">أصص بتتعلّق على أي حيطة وبتشتغل بنظام ري ذاتي — من باكدج 9 أصيص لحد متر مربع كامل بـ 36 أصيص.</p>
+    <div class="hero-cta">
       <a class="btn btn-green btn-block" href="#order">اطلب دلوقتي — من 550 ج</a>
-      <a class="btn btn-ghost btn-block" href="#products">شوف الباكدجات والأسعار</a>
     </div>
-    <div class="hx-facts">
+    <div class="hero-facts">
       <div><b>550 ج</b><span>أرخص باكدج</span></div>
       <div><b>36</b><span>أصيص في المتر المربع</span></div>
       <div><b>130 ج</b><span>شحن لكل المحافظات</span></div>
@@ -609,11 +622,11 @@ section{padding:46px 0}
             إرسال الطلب على واتساب
           </button>
           <button class="copy" type="button" id="copyBtn">أو انسخ الطلب وابعته بنفسك</button>
-          <div class="codebox" id="codeBox" hidden>
+          <div class="codebox" id="codeBox">
             <span class="cb-l">رقم الطلب</span>
             <b id="codeVal">—</b>
             <span class="cb-n">الرقم ده مكتوب جوه رسالة الواتساب. احتفظ بيه للمتابعة مع الشركة.</span>
-            <a class="wa-open" id="waLink" hidden target="_blank" rel="noopener">افتح واتساب الشركة</a>
+
           </div>
           <div class="note">الطلب بيتأكد بعد ما الشركة ترد عليك على واتساب — مش بمجرد ما تبعت الرسالة.</div>
         </form>
@@ -674,7 +687,7 @@ section{padding:46px 0}
   var PHONE = "201033430044";
 
   var PACKS = [
-    {id:"p9",  name:"باكدج 9 أصيص", price:550, cols:3, rows:3, img:"img/pkg9.jpg", alt:"img/pkg9b.jpg", tag:"للبداية", contain:false,
+    {id:"p9",  name:"باكدج 9 أصيص", price:550, cols:3, rows:3, img:"img/pkg9.jpg", alt:"", tag:"للبداية", contain:false,
      contents:"9 أصص + 18 فتيل + 3 أكواع صرف + 3 مواسير صرف"},
     {id:"p12", name:"باكدج 12 أصيص", price:700, cols:4, rows:3, img:"img/pkg12.jpg", alt:"img/pkg12b.jpg", tag:"", contain:false,
      contents:"12 أصيص + 24 فتيل + 3 أكواع صرف + 3 مواسير صرف"},
@@ -841,7 +854,9 @@ section{padding:46px 0}
     var count = ids.reduce(function(s,id){return s+cart[id];},0) + (irr?1:0);
     if(count>0){
       bar.classList.add("on");
-      document.getElementById("barCount").textContent = count + (count===1?" عنصر":" عناصر");      document.getElementById("barTotal").textContent = money(total);
+      var countText = count===1 ? "عنصر واحد" : count===2 ? "عنصرين" : count<=10 ? count+" عناصر" : count+" عنصر";
+      document.getElementById("barCount").textContent = countText;
+      document.getElementById("barTotal").textContent = money(total);
     } else { bar.classList.remove("on"); }
     window.__order = {ids:ids, sub:sub, irr:irr, total:total};
     markSys();
@@ -1083,11 +1098,7 @@ section{padding:46px 0}
     document.getElementById("codeBox").classList.add("on");
     logOrder(orderCode());
     var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
-    var waLink = document.getElementById("waLink");
-    waLink.href = url;
-    var win = window.open(url, "_blank");
-    // if the browser blocked the tab, leave a button instead of nothing happening
-    waLink.hidden = !!win;
+    window.open(url, "_blank");
   });
 
   document.getElementById("copyBtn").addEventListener("click", function(){
