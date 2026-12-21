@@ -1097,7 +1097,6 @@ section{padding:46px 0}
     var msg = buildMessage();
     document.getElementById("codeVal").textContent = orderCode();
     document.getElementById("codeBox").classList.add("on");
-    logOrder(orderCode());
     var said = false;
     function say(t){ if(said) return; said = true; toast(t); }
     function copied(){ say("تم نسخ الطلب — ابعته على واتساب الشركة"); }
@@ -1152,3 +1151,4 @@ section{padding:46px 0}
 </script>
 </body>
 </html>
+
