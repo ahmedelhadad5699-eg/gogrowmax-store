@@ -1,0 +1,35 @@
+// Go Grow Max — سجل الطلبات
+// الصق الكود ده كله في محرر Apps Script المربوط بالشيت، وبعدين Deploy.
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('الطلبات') || ss.getSheets()[0];
+  var d = {};
+  try {
+    d = JSON.parse(e.postData.contents);
+  } catch (err) {
+    d = { notes: (e.postData && e.postData.contents) || '' };
+  }
+  sh.appendRow([
+    d.at ? new Date(d.at) : new Date(),
+    d.code || '',
+    d.name || '',
+    d.phone || '',
+    d.gov || '',
+    d.area || '',
+    d.street || '',
+    d.land || '',
+    d.items || '',
+    d.sub || '',
+    d.ship || '',
+    d.total || '',
+    d.notes || ''
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, ready: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
